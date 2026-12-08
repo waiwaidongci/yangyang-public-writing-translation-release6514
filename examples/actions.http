@@ -1,0 +1,279 @@
+@base = http://127.0.0.1:19818
+
+GET {{base}}/health
+
+###
+
+GET {{base}}/v1/actions
+
+###
+
+# 1. Expected HTTP 200
+POST {{base}}/v1/actions/open-evidence-shelf
+Content-Type: application/json
+
+{
+  "shelf": "reading-room",
+  "clock": 10
+}
+
+###
+
+# 2. Expected HTTP 200
+POST {{base}}/v1/actions/register-audience
+Content-Type: application/json
+
+{
+  "shelf": "reading-room",
+  "actor": "lead-reader",
+  "expected_epoch": 0,
+  "expires": 80,
+  "role": "editor",
+  "channels": [
+    "proof-desk"
+  ],
+  "scopes": [
+    "published"
+  ],
+  "sponsor": "none"
+}
+
+###
+
+# 3. Expected HTTP 200
+POST {{base}}/v1/actions/stage-plaque-proof-sheets
+Content-Type: application/json
+
+{
+  "shelf": "reading-room",
+  "edition": "morning-edition",
+  "expected_generation": 0,
+  "rows": [
+    {
+      "operation": "upsert",
+      "scope": "published",
+      "starts": 10,
+      "until": 100,
+      "document": "bulletin-1",
+      "record": {
+        "heading": "纪念铭牌原文底稿",
+        "quotation": "此处木工师傅带着学徒修整往来港湾的驳船。",
+        "plaque": "boatwrights-square",
+        "proof_set": "review-6",
+        "language": "zh",
+        "paragraph": 2,
+        "offset": [
+          0,
+          42
+        ],
+        "kind": "source",
+        "credit": "旧船木工口述档案组",
+        "approved": true
+      }
+    },
+    {
+      "operation": "upsert",
+      "scope": "published",
+      "starts": 10,
+      "until": 100,
+      "document": "bulletin-2",
+      "record": {
+        "heading": "法文校样左半段",
+        "quotation": "Les apprentis restauraient les bateaux du port.",
+        "plaque": "boatwrights-square",
+        "proof_set": "review-6",
+        "language": "fr",
+        "paragraph": 2,
+        "offset": [
+          0,
+          21
+        ],
+        "kind": "translation",
+        "credit": "Équipe Place des Voiles",
+        "approved": true
+      }
+    },
+    {
+      "operation": "upsert",
+      "scope": "published",
+      "starts": 10,
+      "until": 100,
+      "document": "bulletin-3",
+      "record": {
+        "heading": "法文校样右半段",
+        "quotation": "Ils travaillaient aux côtés des charpentiers du quai.",
+        "plaque": "boatwrights-square",
+        "proof_set": "review-6",
+        "language": "fr",
+        "paragraph": 2,
+        "offset": [
+          21,
+          44
+        ],
+        "kind": "translation",
+        "credit": "Équipe Place des Voiles",
+        "approved": true
+      }
+    },
+    {
+      "operation": "upsert",
+      "scope": "published",
+      "starts": 10,
+      "until": 100,
+      "document": "damaged-import",
+      "record": {
+        "heading": "纪念铭牌原文底稿",
+        "quotation": "此处木工师傅带着学徒修整往来港湾的驳船。",
+        "plaque": "boatwrights-square",
+        "proof_set": "review-6",
+        "language": "zh",
+        "paragraph": 2,
+        "offset": [
+          42,
+          0
+        ],
+        "kind": "source",
+        "credit": "旧船木工口述档案组",
+        "approved": true
+      }
+    }
+  ]
+}
+
+###
+
+# 4. Expected HTTP 200
+POST {{base}}/v1/actions/stage-plaque-proof-sheets
+Content-Type: application/json
+
+{
+  "shelf": "reading-room",
+  "edition": "morning-edition",
+  "expected_generation": 0,
+  "rows": [
+    {
+      "operation": "upsert",
+      "scope": "published",
+      "starts": 10,
+      "until": 100,
+      "document": "bulletin-1",
+      "record": {
+        "heading": "纪念铭牌原文底稿",
+        "quotation": "此处木工师傅带着学徒修整往来港湾的驳船。",
+        "plaque": "boatwrights-square",
+        "proof_set": "review-6",
+        "language": "zh",
+        "paragraph": 2,
+        "offset": [
+          0,
+          42
+        ],
+        "kind": "source",
+        "credit": "旧船木工口述档案组",
+        "approved": true
+      }
+    },
+    {
+      "operation": "upsert",
+      "scope": "published",
+      "starts": 10,
+      "until": 100,
+      "document": "bulletin-2",
+      "record": {
+        "heading": "法文校样左半段",
+        "quotation": "Les apprentis restauraient les bateaux du port.",
+        "plaque": "boatwrights-square",
+        "proof_set": "review-6",
+        "language": "fr",
+        "paragraph": 2,
+        "offset": [
+          0,
+          21
+        ],
+        "kind": "translation",
+        "credit": "Équipe Place des Voiles",
+        "approved": true
+      }
+    },
+    {
+      "operation": "upsert",
+      "scope": "published",
+      "starts": 10,
+      "until": 100,
+      "document": "bulletin-3",
+      "record": {
+        "heading": "法文校样右半段",
+        "quotation": "Ils travaillaient aux côtés des charpentiers du quai.",
+        "plaque": "boatwrights-square",
+        "proof_set": "review-6",
+        "language": "fr",
+        "paragraph": 2,
+        "offset": [
+          21,
+          44
+        ],
+        "kind": "translation",
+        "credit": "Équipe Place des Voiles",
+        "approved": true
+      }
+    },
+    {
+      "operation": "upsert",
+      "scope": "published",
+      "starts": 10,
+      "until": 100,
+      "document": "damaged-import",
+      "record": {
+        "heading": "纪念铭牌原文底稿",
+        "quotation": "此处木工师傅带着学徒修整往来港湾的驳船。",
+        "plaque": "boatwrights-square",
+        "proof_set": "review-6",
+        "language": "zh",
+        "paragraph": 2,
+        "offset": [
+          42,
+          0
+        ],
+        "kind": "source",
+        "credit": "旧船木工口述档案组",
+        "approved": true
+      }
+    }
+  ]
+}
+
+###
+
+# 5. Expected HTTP 200
+POST {{base}}/v1/actions/publish-plaque-proof-sheets
+Content-Type: application/json
+
+{
+  "shelf": "reading-room",
+  "edition": "morning-edition",
+  "expected_generation": 0
+}
+
+###
+
+# 6. Expected HTTP 200
+POST {{base}}/v1/actions/reconcile-parallel-proof
+Content-Type: application/json
+
+{
+  "shelf": "reading-room",
+  "actor": "lead-reader",
+  "channel": "proof-desk",
+  "query": {
+    "words": "bateaux apprentis",
+    "plaque": "boatwrights-square",
+    "proof_set": "review-6",
+    "original": "zh",
+    "target": "fr",
+    "paragraph": 2,
+    "offset": [
+      6,
+      38
+    ]
+  }
+}

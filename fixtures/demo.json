@@ -1,0 +1,488 @@
+[
+  {
+    "action": "open-evidence-shelf",
+    "data": {
+      "shelf": "reading-room",
+      "clock": 10
+    },
+    "expect": {
+      "clock": 10
+    }
+  },
+  {
+    "action": "register-audience",
+    "data": {
+      "shelf": "reading-room",
+      "actor": "lead-reader",
+      "expected_epoch": 0,
+      "expires": 80,
+      "role": "editor",
+      "channels": [
+        "proof-desk"
+      ],
+      "scopes": [
+        "published"
+      ],
+      "sponsor": "none"
+    },
+    "expect": {
+      "epoch": 1
+    }
+  },
+  {
+    "action": "stage-plaque-proof-sheets",
+    "data": {
+      "shelf": "reading-room",
+      "edition": "morning-edition",
+      "expected_generation": 0,
+      "rows": [
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "bulletin-1",
+          "record": {
+            "heading": "纪念铭牌原文底稿",
+            "quotation": "此处木工师傅带着学徒修整往来港湾的驳船。",
+            "plaque": "boatwrights-square",
+            "proof_set": "review-6",
+            "language": "zh",
+            "paragraph": 2,
+            "offset": [
+              0,
+              42
+            ],
+            "kind": "source",
+            "credit": "旧船木工口述档案组",
+            "approved": true
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "bulletin-2",
+          "record": {
+            "heading": "法文校样左半段",
+            "quotation": "Les apprentis restauraient les bateaux du port.",
+            "plaque": "boatwrights-square",
+            "proof_set": "review-6",
+            "language": "fr",
+            "paragraph": 2,
+            "offset": [
+              0,
+              21
+            ],
+            "kind": "translation",
+            "credit": "Équipe Place des Voiles",
+            "approved": true
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "bulletin-3",
+          "record": {
+            "heading": "法文校样右半段",
+            "quotation": "Ils travaillaient aux côtés des charpentiers du quai.",
+            "plaque": "boatwrights-square",
+            "proof_set": "review-6",
+            "language": "fr",
+            "paragraph": 2,
+            "offset": [
+              21,
+              44
+            ],
+            "kind": "translation",
+            "credit": "Équipe Place des Voiles",
+            "approved": true
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "damaged-import",
+          "record": {
+            "heading": "纪念铭牌原文底稿",
+            "quotation": "此处木工师傅带着学徒修整往来港湾的驳船。",
+            "plaque": "boatwrights-square",
+            "proof_set": "review-6",
+            "language": "zh",
+            "paragraph": 2,
+            "offset": [
+              42,
+              0
+            ],
+            "kind": "source",
+            "credit": "旧船木工口述档案组",
+            "approved": true
+          }
+        }
+      ]
+    },
+    "expect": {
+      "accepted": 3,
+      "rejected": [
+        {
+          "row": 4,
+          "reason": "invalid_change"
+        }
+      ]
+    }
+  },
+  {
+    "action": "stage-plaque-proof-sheets",
+    "data": {
+      "shelf": "reading-room",
+      "edition": "morning-edition",
+      "expected_generation": 0,
+      "rows": [
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "bulletin-1",
+          "record": {
+            "heading": "纪念铭牌原文底稿",
+            "quotation": "此处木工师傅带着学徒修整往来港湾的驳船。",
+            "plaque": "boatwrights-square",
+            "proof_set": "review-6",
+            "language": "zh",
+            "paragraph": 2,
+            "offset": [
+              0,
+              42
+            ],
+            "kind": "source",
+            "credit": "旧船木工口述档案组",
+            "approved": true
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "bulletin-2",
+          "record": {
+            "heading": "法文校样左半段",
+            "quotation": "Les apprentis restauraient les bateaux du port.",
+            "plaque": "boatwrights-square",
+            "proof_set": "review-6",
+            "language": "fr",
+            "paragraph": 2,
+            "offset": [
+              0,
+              21
+            ],
+            "kind": "translation",
+            "credit": "Équipe Place des Voiles",
+            "approved": true
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "bulletin-3",
+          "record": {
+            "heading": "法文校样右半段",
+            "quotation": "Ils travaillaient aux côtés des charpentiers du quai.",
+            "plaque": "boatwrights-square",
+            "proof_set": "review-6",
+            "language": "fr",
+            "paragraph": 2,
+            "offset": [
+              21,
+              44
+            ],
+            "kind": "translation",
+            "credit": "Équipe Place des Voiles",
+            "approved": true
+          }
+        },
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "damaged-import",
+          "record": {
+            "heading": "纪念铭牌原文底稿",
+            "quotation": "此处木工师傅带着学徒修整往来港湾的驳船。",
+            "plaque": "boatwrights-square",
+            "proof_set": "review-6",
+            "language": "zh",
+            "paragraph": 2,
+            "offset": [
+              42,
+              0
+            ],
+            "kind": "source",
+            "credit": "旧船木工口述档案组",
+            "approved": true
+          }
+        }
+      ]
+    },
+    "expect": {
+      "replayed": true
+    }
+  },
+  {
+    "action": "publish-plaque-proof-sheets",
+    "data": {
+      "shelf": "reading-room",
+      "edition": "morning-edition",
+      "expected_generation": 0
+    },
+    "expect": {
+      "generation": 1
+    }
+  },
+  {
+    "action": "reconcile-parallel-proof",
+    "data": {
+      "shelf": "reading-room",
+      "actor": "lead-reader",
+      "channel": "proof-desk",
+      "query": {
+        "words": "bateaux apprentis",
+        "plaque": "boatwrights-square",
+        "proof_set": "review-6",
+        "original": "zh",
+        "target": "fr",
+        "paragraph": 2,
+        "offset": [
+          6,
+          38
+        ]
+      }
+    },
+    "expect": {
+      "decision": {
+        "state": "parallel_proof_ready",
+        "issuable": true,
+        "paragraph": 2,
+        "offsets": [
+          6,
+          38
+        ],
+        "original": "zh",
+        "target": "fr",
+        "credit": "Équipe Place des Voiles"
+      },
+      "edition": "morning-edition"
+    }
+  },
+  {
+    "action": "open-plaque-proof-file",
+    "data": {
+      "shelf": "reading-room",
+      "actor": "lead-reader",
+      "channel": "proof-desk",
+      "query": {
+        "words": "bateaux apprentis",
+        "plaque": "boatwrights-square",
+        "proof_set": "review-6",
+        "original": "zh",
+        "target": "fr",
+        "paragraph": 2,
+        "offset": [
+          6,
+          38
+        ]
+      },
+      "file": "counter-question-12"
+    },
+    "expect": {
+      "turn": 1,
+      "decision": {
+        "state": "parallel_proof_ready",
+        "issuable": true,
+        "paragraph": 2,
+        "offsets": [
+          6,
+          38
+        ],
+        "original": "zh",
+        "target": "fr",
+        "credit": "Équipe Place des Voiles"
+      }
+    }
+  },
+  {
+    "action": "prepare-evidence-copy",
+    "data": {
+      "file": "counter-question-12",
+      "actor": "lead-reader",
+      "copy": "receipt-12",
+      "turn": 1
+    },
+    "expect": {
+      "status": "pending"
+    }
+  },
+  {
+    "action": "issue-evidence-copy",
+    "data": {
+      "file": "counter-question-12",
+      "actor": "lead-reader",
+      "copy": "receipt-12"
+    },
+    "expect": {
+      "status": "issued"
+    }
+  },
+  {
+    "action": "stage-plaque-proof-sheets",
+    "data": {
+      "shelf": "reading-room",
+      "edition": "afternoon-edition",
+      "expected_generation": 1,
+      "rows": [
+        {
+          "operation": "upsert",
+          "scope": "published",
+          "starts": 10,
+          "until": 100,
+          "document": "bulletin-3",
+          "record": {
+            "heading": "法文校样右半段",
+            "quotation": "Bon à tirer amendé : crédit demandé à l’Atelier du Quai.",
+            "plaque": "boatwrights-square",
+            "proof_set": "review-6",
+            "language": "fr",
+            "paragraph": 2,
+            "offset": [
+              21,
+              44
+            ],
+            "kind": "translation",
+            "credit": "Atelier du Quai",
+            "approved": true
+          }
+        }
+      ]
+    },
+    "expect": {
+      "accepted": 1
+    }
+  },
+  {
+    "action": "reconcile-parallel-proof",
+    "data": {
+      "shelf": "reading-room",
+      "actor": "lead-reader",
+      "channel": "proof-desk",
+      "query": {
+        "words": "bateaux apprentis",
+        "plaque": "boatwrights-square",
+        "proof_set": "review-6",
+        "original": "zh",
+        "target": "fr",
+        "paragraph": 2,
+        "offset": [
+          6,
+          38
+        ]
+      }
+    },
+    "expect": {
+      "decision": {
+        "state": "parallel_proof_ready",
+        "issuable": true,
+        "paragraph": 2,
+        "offsets": [
+          6,
+          38
+        ],
+        "original": "zh",
+        "target": "fr",
+        "credit": "Équipe Place des Voiles"
+      },
+      "generation": 1
+    }
+  },
+  {
+    "action": "publish-plaque-proof-sheets",
+    "data": {
+      "shelf": "reading-room",
+      "edition": "afternoon-edition",
+      "expected_generation": 1
+    },
+    "expect": {
+      "generation": 2
+    }
+  },
+  {
+    "action": "read-current-evidence",
+    "data": {
+      "file": "counter-question-12",
+      "actor": "lead-reader",
+      "turn": 1
+    },
+    "expect": {
+      "changed": true,
+      "decision": {
+        "state": "credit_conflict",
+        "issuable": false,
+        "paragraph": 2
+      }
+    }
+  },
+  {
+    "action": "issue-evidence-copy",
+    "data": {
+      "file": "counter-question-12",
+      "actor": "lead-reader",
+      "copy": "receipt-12"
+    },
+    "error": 410
+  },
+  {
+    "action": "refine-evidence-question",
+    "data": {
+      "file": "counter-question-12",
+      "actor": "lead-reader",
+      "expected_turn": 1,
+      "change": {
+        "offset": [
+          0,
+          50
+        ]
+      }
+    },
+    "expect": {
+      "turn": 2
+    }
+  },
+  {
+    "action": "revoke-audience",
+    "data": {
+      "shelf": "reading-room",
+      "actor": "lead-reader",
+      "expected_epoch": 1
+    },
+    "expect": {
+      "epoch": 2
+    }
+  },
+  {
+    "action": "read-current-evidence",
+    "data": {
+      "file": "counter-question-12",
+      "actor": "lead-reader",
+      "turn": 1
+    },
+    "error": 403
+  }
+]
