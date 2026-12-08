@@ -13,3 +13,9 @@ POST 请求使用 application/json 和固定 Content-Length，最多 256 KiB。�
 
 只有明确声明可重放的动作才使用 Idempotency-Key。业务读取始终重新读取状态或权限。
 审计接口只返回动作、时间和输入摘要。
+
+撤权处置动作 `register-proof-revocation`、`read-revocation-order`、
+`list-revocation-orders`、`list-revoked-fragments` 与全部别名同样走
+`POST /v1/actions/{action}`；撤权编号本身是业务幂等键，同一撤权重试返回
+同一处置单且响应体 `replayed=true`，契约与刻度 50/60/80 故事见
+[REVOCATION.md](REVOCATION.md)。

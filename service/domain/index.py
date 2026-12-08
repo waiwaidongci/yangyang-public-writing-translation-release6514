@@ -42,9 +42,15 @@ def write(db, shelf, document, digest, payload):
 
 
 def _documents(db, shelf):
+    # Revocation handling withdraws exact immutable revisions: once a revision is
+    # recorded in revoked_evidence it can never be assembled into a new proof,
+    # regardless of which published edition currently points at it.
     return db.execute("""SELECT d.* FROM edition_contents c JOIN document_revisions d
                          ON d.shelf=c.shelf AND d.document=c.document AND d.digest=c.digest
                          WHERE c.shelf=? AND c.edition=? AND d.starts<=? AND d.until>?
+                         AND NOT EXISTS (
+                             SELECT 1 FROM revoked_evidence r
+                             WHERE r.shelf=d.shelf AND r.document=d.document AND r.digest=d.digest)
                          ORDER BY c.document""", (shelf["id"], shelf["active"], shelf["clock"], shelf["clock"]))
 
 

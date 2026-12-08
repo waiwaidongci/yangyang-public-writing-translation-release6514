@@ -18,7 +18,7 @@ def configure(db):
     )""")
     db.execute("""CREATE TABLE IF NOT EXISTS evidence_copies (
         id TEXT PRIMARY KEY, file TEXT NOT NULL, turn INTEGER NOT NULL,
-        status TEXT NOT NULL CHECK(status IN ('pending','issued','withdrawn')), proof TEXT NOT NULL,
+        status TEXT NOT NULL CHECK(status IN ('pending','issued','withdrawn','stopped')), proof TEXT NOT NULL,
         FOREIGN KEY(file,turn) REFERENCES saved_questions(file,turn)
     )""")
 
@@ -127,6 +127,13 @@ def issue(db, data):
     file, row = _copy(db, data)
     if row["status"] == "withdrawn":
         raise ServiceError(410, "copy_withdrawn", "This evidence copy has been withdrawn")
+    if row["status"] == "stopped":
+        order = db.execute("""SELECT order_id FROM revocation_dispositions
+                              WHERE receipt_id=? ORDER BY rowid DESC LIMIT 1""",
+                           (row["id"],)).fetchone()
+        reference = f" Revocation order {order['order_id']} adjudicated stop-and-reissue." if order else ""
+        raise ServiceError(410, "copy_revoked",
+                           "This engraving receipt was stopped by a proof revocation and must be re-signed as a new copy." + reference)
     _, current = _refresh(db, file, row["turn"])
     if current["proof"] != row["proof"] or not current["decision"]["issuable"]:
         raise ServiceError(410, "copy_stale", "The evidence proof no longer matches the live edition")

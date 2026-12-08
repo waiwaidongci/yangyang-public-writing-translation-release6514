@@ -277,3 +277,87 @@ Content-Type: application/json
     ]
   }
 }
+
+###
+
+# 7. Late revocation at clock 80: French proof invalid from clock 50;
+#    the engraving receipt issued at clock 60 is adjudicated stop-and-reissue.
+#    Repeat the same body (or the same revocation_id) -> same handling order, replayed=true.
+#    Expected HTTP 200 with result.verdict = "stop_and_reissue",
+#    result.destination = "stopped_pending_reissue", disposition status = "stopped".
+POST {{base}}/v1/actions/register-proof-revocation
+Content-Type: application/json
+
+{
+  "shelf": "reading-room",
+  "revocation_id": "rev-fr-from-50-arrived-80",
+  "revoked_by": "Équipe Place des Voiles",
+  "received_clock": 80,
+  "effective_from": 50,
+  "reason": "晚到的撤权记录：法文校样自业务刻度 50 起失效",
+  "target": {
+    "plaque": "boatwrights-square",
+    "proof_set": "review-6",
+    "language": "fr",
+    "paragraph": 2,
+    "kind": "translation"
+  },
+  "receipt_id": "engraving-receipt-60",
+  "issued_clock": 60,
+  "work_started": true,
+  "exception": {
+    "requested_by": "engraving-desk",
+    "granted": false,
+    "rationale": "刻字台不愿已投入的工序返工"
+  }
+}
+
+###
+
+# 8. Read back the handling order destination and basis.
+#    Expected HTTP 200 with result.verdict and result.dispositions[0].basis.
+POST {{base}}/v1/actions/read-revocation-order
+Content-Type: application/json
+
+{
+  "shelf": "reading-room",
+  "order_id": "rev-fr-from-50-arrived-80"
+}
+
+###
+
+# 9. New queries after revocation no longer recall the withdrawn French fragments:
+#    decision.state = "parallel_span_incomplete", issuable=false, target_gaps=[[6,38]].
+POST {{base}}/v1/actions/reconcile-parallel-proof
+Content-Type: application/json
+
+{
+  "shelf": "reading-room",
+  "actor": "lead-reader",
+  "channel": "proof-desk",
+  "query": {
+    "words": "bateaux apprentis",
+    "plaque": "boatwrights-square",
+    "proof_set": "review-6",
+    "original": "zh",
+    "target": "fr",
+    "paragraph": 2,
+    "offset": [
+      6,
+      38
+    ]
+  }
+}
+
+###
+
+# 10. Re-issuing the stopped engraving receipt -> HTTP 410 copy_revoked.
+POST {{base}}/v1/actions/issue-evidence-copy
+Content-Type: application/json
+
+{
+  "file": "plaque-engraving-file-2",
+  "actor": "lead-reader",
+  "copy": "engraving-receipt-60"
+}
+

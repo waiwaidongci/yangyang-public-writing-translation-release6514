@@ -9,6 +9,7 @@ python3 --version
 python3 -m unittest
 python3 -m service actions
 python3 -m service --db state/demo.sqlite3 demo
+python3 -m service --db state/revocation-demo.sqlite3 demo --scenario fixtures/revocation.json
 python3 -m service --db state/demo.sqlite3 audit
 python3 -m service --db state/demo.sqlite3 snapshot state/demo-backup.sqlite3
 python3 -m service inspect-snapshot state/demo-backup.sqlite3
@@ -47,9 +48,10 @@ service/             业务服务包
     desk.py            Capture follow-up questions and enforce reviewed handoff state transitions.
     index.py           Retrieve snapshot-local evidence and produce extractive, reader-bound proofs.
     releases.py        Stage immutable source snapshots and cut over atomically to a reviewed edition.
+    revocations.py     Register late revocation records, open idempotent handling orders, adjudicate receipts.
     workflow.py        Wire each guide's actions through the same transactional operator interface.
 tests/               领域规则、持久化、HTTP 与 CLI 的回归测试
-fixtures/            演示步骤及可复用业务示例输入
+fixtures/            演示步骤及可复用业务示例输入（demo.json 全日班；revocation.json 撤权处置）
 docs/                API、运维与业务操作步骤
 examples/            可执行的 HTTP 请求样例
 Dockerfile           Python 3.11.2 slim 镜像构建
@@ -63,4 +65,5 @@ Makefile             test、demo 和 run 快捷命令
 
 - [HTTP 接口](docs/API.md)与[HTTP 示例请求](examples/actions.http)
 - [端到端演示](docs/SCENARIO.md)
+- [晚到撤权与刻字回执处置](docs/REVOCATION.md)（`fixtures/revocation.json`，刻度 50/60/80 故事）
 - [备份与恢复](docs/OPERATIONS.md)

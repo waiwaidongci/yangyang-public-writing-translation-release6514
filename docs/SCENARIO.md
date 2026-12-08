@@ -21,3 +21,9 @@
 | 15 | `refine-evidence-question` | `turn` |
 | 16 | `revoke-audience` | `epoch` |
 | 17 | `read-current-evidence` | HTTP 403 |
+
+撤权处置的 23 步端到端脚本（刻度 10→60 签发刻字回执→80 收到“法文自 50 起失效”的晚到撤权记录，处置单裁定停用重签、重试不新增处置单、新查询排除撤回法文、随后发布更正法文并签发新回执）见 [`fixtures/revocation.json`](../fixtures/revocation.json) 与 [撤权处置说明](REVOCATION.md)：
+
+```sh
+python3 -m service --db state/revocation-demo.sqlite3 demo --scenario fixtures/revocation.json
+```
